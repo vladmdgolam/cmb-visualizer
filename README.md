@@ -1,50 +1,24 @@
-# R3F Starter Template
+# cmb-visualizer
 
-Next.js + React Three Fiber template with reusable UI patterns for 3D projects.
+WebGPU + TSL port of a Blender Geometry Nodes graph that visualizes a HEALPix sphere temperature field (CMB-style).
 
-## Features
+The original `Visualizer_CMB` GN graph reads a per-face `temp` attribute, maps it to `[0,1]` against the attribute's min/max, and feeds a Color Ramp. Here the same pipeline runs in a Three.js `MeshBasicNodeMaterial` on WebGPU:
 
-- React Three Fiber + Drei setup
-- Full-screen screenshot capture
-- Floating circular action buttons (iOS safe area aware)
-- Extensible component architecture
+- `temp` is a per-vertex float attribute (after triangulating the original quads non-indexed).
+- min/max come from `meta.json` (precomputed at bake time, exposed as TSL uniforms).
+- the Blender Color Ramp stops are baked into a 256-px DataTexture used as an LUT.
+- the colorNode is `texture(lut, vec2(fac, 0.5)).rgb`.
 
-## Quick Start
+## Data
+
+`public/cmb/{positions.bin, temp.bin, meta.json}` baked from Blender — see `Visualizer_CMB` node group on `healpix_sphere`.
+
+## Stack
+
+Next.js 16, React 19, R3F 9, Three.js 0.182 (WebGPU), TSL, Leva.
+
+## Dev
 
 ```bash
-pnpm install
 pnpm dev
-```
-
-## Project Structure
-
-```
-app/
-  page.tsx          # Main scene with R3F Canvas
-components/
-  FloatingActions.tsx       # Container for floating buttons
-  FloatingActionButton.tsx  # Circular action button
-hooks/
-  useScreenshot.ts          # Full-screen canvas capture hook
-```
-
-## Adding Actions
-
-```tsx
-import { FloatingActions } from '@/components/FloatingActions'
-import { FloatingActionButton } from '@/components/FloatingActionButton'
-import { Camera, Dices } from 'lucide-react'
-
-<FloatingActions position="bottom-left">
-  <FloatingActionButton icon={<Camera className="h-6 w-6" />} onClick={handleScreenshot} />
-  <FloatingActionButton icon={<Dices className="h-6 w-6" />} onClick={randomize} variant="secondary" />
-</FloatingActions>
-```
-
-## Screenshot Usage
-
-The screenshot captures full canvas dimensions (not cropped). Requires `preserveDrawingBuffer: true` on Canvas:
-
-```tsx
-<Canvas gl={{ preserveDrawingBuffer: true }}>
 ```

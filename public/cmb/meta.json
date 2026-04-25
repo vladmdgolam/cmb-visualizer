@@ -1,0 +1,7 @@
+{
+  "vertexCount": 294912,
+  "tempMin": -329.8664245605469,
+  "tempMax": 336.8648986816406,
+  "tempMean": -0.21594810485839844,
+  "source": "Blender healpix_sphere temp attribute (FACE domain), triangulated non-indexed"
+}

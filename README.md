@@ -1,6 +1,12 @@
 # cmb-visualizer
 
+[![cmb-visualizer preview](preview.png)](https://cmb-visualizer.vercel.app/)
+
 WebGPU + TSL port of a Blender Geometry Nodes graph that visualizes a HEALPix sphere temperature field (CMB-style).
+
+The Blender side is built on the workflow described in [Cosmology with Geometry Nodes](https://www.blender.org/user-stories/cosmology-with-geometry-nodes/) on blender.org — a HEALPix sphere with a per-face `temp` attribute, mapped through a Color Ramp.
+
+Live: <https://cmb-visualizer.vercel.app/>
 
 The original `Visualizer_CMB` GN graph reads a per-face `temp` attribute, maps it to `[0,1]` against the attribute's min/max, and feeds a Color Ramp. Here the same pipeline runs in a Three.js `MeshBasicNodeMaterial` on WebGPU:
 
